@@ -64,9 +64,10 @@ dl.rev{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px}
 <script>
 /* ===== INTEGRATION POINT =====
    One n8n webhook handles everything; every POST has an "action" field:
-   register   -> save the profile AND email a 6-digit code to organisation.email
-   send_otp   -> {purpose:'login'|'register', email}  email a new code (login / resend)
-   verify_otp -> {purpose, email, otp}  respond with JSON {"verified":true} (optionally "grants":[...])
+   send_otp   -> {purpose:'login'|'register', email}  send a 6-digit code (sign-up, login, resend)
+   verify_otp -> {purpose, email, otp, profile?}  check the code. For purpose 'register' the body also
+                 carries the organisation profile: save it ONLY after the code is verified.
+                 Respond {"verified":true} (optionally "grants":[...]) or {"verified":false,"message":"..."}
    Use your Production URL (/webhook/...) when live. Never put API keys here. */
 const CONFIG={WEBHOOK_URL:"https://solowise.app.n8n.cloud/webhook-test/2d8b55ca-5b2d-423c-af5c-20212eac07d8"};
 </script>
@@ -146,7 +147,7 @@ else body=`<h2>Review your profile</h2><dl class="rev">${FORM.flatMap(g=>g[1]).m
 <label style="display:flex;gap:10px;font-weight:400;color:var(--txt);align-items:flex-start"><input type="checkbox" id="consent" style="width:auto;margin-top:5px" ${S.consent?'checked':''}> I consent to Fundora processing and using this organisational information to find and prepare funding opportunities. <em>*</em></label><div class="err" id="e_consent"></div><div id="msg"></div>`;
 return `<div class="narrow"><div class="steps">${Array.from({length:n},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><p style="font-size:13px;margin:4px 0 14px">Step ${s+1} of ${n} · progress is saved in this browser tab</p>
 <div class="panel">${body}<div class="nav2"><button class="btn" id="prev" ${s?'':'disabled'}>Previous</button>
-${s<n-1?'<button class="btn gold" id="next">Save and Continue</button>':'<button class="btn gold" id="submit">Submit Profile</button>'}</div></div></div>`}
+${s<n-1?'<button class="btn gold" id="next">Save and Continue</button>':'<button class="btn gold" id="submit">Submit and verify email</button>'}</div></div></div>`}
 
 function checkStep(){let ok=true;const set=(k,m)=>{const e=$('#e_'+k);if(e){e.textContent=m||''}const i=$('#'+k);if(i)i.classList.toggle('bad',!!m);if(m)ok=false};
 if(S.step===0){set('name',S.v.name?.trim()?'':'Organisation name is required.');
@@ -155,7 +156,7 @@ const y=S.v.year;set('year',!y||(+y>=1800&&+y<=new Date().getFullYear())?'':'Ent
 if(S.step===2)['budget','need'].forEach(k=>set(k,!S.v[k]||+S.v[k]>=0?'':'Enter a positive amount.'));
 return ok}
 
-function payload(){const v=val;return{action:'register',schema_version:'1.2',submission_id:S.id,submitted_at:new Date().toISOString(),
+function payload(){const v=val;return{schema_version:'1.2',submission_id:S.id,submitted_at:new Date().toISOString(),
 organisation:{name:v('name').trim(),type:v('type'),country:v('country'),state:v('state'),email:v('email').trim(),registration_status:v('reg'),year_established:S.v.year?+S.v.year:null},
 focus:{areas:v('focus').split(',').map(x=>x.trim()).filter(Boolean),target_beneficiaries:v('ben'),project_description:v('desc')},
 financial:{currency:(S.v.cur||'').startsWith('NGN')?'NGN':'USD',annual_budget:S.v.budget?+S.v.budget:null,funding_requirement:S.v.need?+S.v.need:null},consent:true}}
@@ -167,12 +168,12 @@ const em=e=>e.name==='TimeoutError'?'The request timed out. Please try again.':(
 async function run(id,txt,fn,mid){if(busy)return;const b=$('#'+id),m=$('#'+mid),o=b.textContent;busy=true;b.disabled=true;b.textContent=txt;m.innerHTML='';
 try{await fn(m)}catch(e){m.innerHTML=`<div class="alert e" role="alert">${esc(em(e))}</div>`}
 finally{busy=false;const x=$('#'+id);if(x){x.disabled=false;x.textContent=o}}}
-const startVerify=(email,purpose)=>{V={email,purpose,until:Date.now()+30000};st('fd_verify',V);location.hash='verify'};
+const startVerify=(email,purpose)=>{V={email,purpose,until:Date.now()+60000};st('fd_verify',V);location.hash='verify'};
 
 function submit(){if(!S.consent){$('#e_consent').textContent='Consent is required to submit.';return}
-run('submit','Submitting…',async()=>{const r=await api(payload());
-if(!r.ok)throw new Error('The server did not confirm receipt (HTTP '+r.status+'). Please try again.');
-startVerify(val('email').trim(),'register')},'msg')}
+run('submit','Sending code…',async()=>{const email=val('email').trim(),r=await api({action:'send_otp',purpose:'register',email,organisation_name:val('name').trim(),submitted_at:new Date().toISOString()});
+if(!r.ok)throw new Error(r.j?.message||'We could not send a verification code. Please check your email address and try again.');
+startVerify(email,'register')},'msg')}
 
 function login(){return `<div class="narrow" style="max-width:440px"><div class="panel"><h2>Welcome back</h2>
 <p style="margin:0">Enter the email linked to your organisation profile and we'll send you a 6-digit login code. No password needed.</p>
@@ -194,7 +195,7 @@ function verify(){return `<div class="narrow" style="max-width:480px;text-align:
 
 function verifyOtp(){const o=[...document.querySelectorAll('.otp')],otp=o.map(x=>x.value).join('');
 if(otp.length<6){$('#vm').innerHTML='<div class="alert e" role="alert">Enter the full 6-digit code.</div>';return}
-run('verify','Verifying…',async()=>{const r=await api({action:'verify_otp',purpose:V.purpose,email:V.email,otp,submission_id:S.id});
+run('verify','Verifying…',async()=>{const r=await api({action:'verify_otp',purpose:V.purpose,email:V.email,otp,submission_id:S.id,profile:V.purpose==='register'?payload():undefined});
 if(!r.ok||r.j?.verified!==true){o.forEach(x=>x.value='');o[0].focus();throw new Error(r.j?.message||'That code is incorrect or has expired. Try again or request a new code.')}
 if(Array.isArray(r.j.grants))result=r.j;
 A={email:V.email};st('fd_auth',A);
@@ -203,7 +204,7 @@ V=null;st('fd_verify',null);location.hash='dashboard'},'vm')}
 
 function resend(){run('resend','Sending…',async m=>{const r=await api({action:'send_otp',purpose:V.purpose,email:V.email});
 if(!r.ok)throw new Error(r.j?.message||'We could not resend the code. Please try again.');
-V.until=Date.now()+30000;st('fd_verify',V);m.innerHTML='<div class="alert i" role="status">A new code has been sent.</div>'},'vm')}
+V.until=Date.now()+60000;st('fd_verify',V);m.innerHTML='<div class="alert i" role="status">A new code has been sent.</div>'},'vm')}
 
 function changeEmail(){const p=V?.purpose;V=null;st('fd_verify',null);if(p==='register'){S.step=0;save();location.hash='register'}else location.hash='login'}
 
