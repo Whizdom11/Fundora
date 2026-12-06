@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Fundora – AI Grant & Funding Opportunity Finder</title>
+<style>
+:root{--teal:#0F3D3E;--bg:#FDFBF7;--txt:#334155;--gold:#E9B44C;--lt:#E6F2F0;--line:#d6e3e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Georgia,'Segoe UI',system-ui,serif}
+h1,h2,h3,.brand{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--teal);line-height:1.2;margin:0 0 .5em}
+body,input,select,textarea,button{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-weight:800;font-size:20px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--teal);display:grid;place-items:center}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.links{display:flex;gap:18px;margin-left:auto}.links a{text-decoration:none;font-size:15px}.links a:hover{color:var(--teal)}
+.btn{display:inline-block;border:2px solid var(--teal);border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;background:none;color:var(--teal)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--teal)}.btn.gold:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:not-allowed}.btn.sm{padding:6px 12px;font-size:14px}
+.hero{background:var(--teal);color:#fff;padding:72px 0}.hero h1{color:#fff;font-size:clamp(32px,5vw,52px)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero p{color:#d5e6e3;font-size:18px;max-width:520px}.hero .btn:not(.gold){color:#fff;border-color:#fff}
+.ul{width:64px;height:4px;background:var(--gold);border-radius:2px;margin:0 0 18px}
+.mock{background:#fff;border-radius:16px;padding:18px;color:var(--txt);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mock .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--lt);font-size:14px}
+.pill{background:var(--lt);color:var(--teal);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+section{padding:64px 0}section.alt{background:var(--lt)}
+h2{font-size:clamp(26px,3.5vw,36px)}.sub{max-width:620px;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(15,61,62,.05)}
+.card h3{font-size:18px}.card p{margin:0}.num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--teal);font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.stat b{display:block;font-size:34px;color:var(--teal);font-family:'Segoe UI',sans-serif}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700;color:var(--teal)}
+footer{background:var(--teal);color:#cfe3e0;padding:40px 0;font-size:14px}footer a{display:block;margin:4px 0;text-decoration:none}footer b{color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.narrow{max-width:760px;margin:0 auto;padding:40px 20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 4px 18px rgba(15,61,62,.06)}
+.steps{display:flex;gap:6px;margin-bottom:8px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--gold)}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px;color:var(--teal)}label em{color:#b45309;font-style:normal}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #b8c9c6;border-radius:10px;font-size:16px;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(233,180,76,.5);border-color:var(--teal)}
+.err{color:#b91c1c;font-size:13px;margin-top:4px;min-height:0}.bad{border-color:#b91c1c}
+.alert{border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px}.alert.e{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.alert.i{background:var(--lt);color:var(--teal);border:1px solid var(--line)}
+.nav2{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+dl.rev{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px}dl.rev dt{font-weight:700;color:var(--teal)}dl.rev dd{margin:0;word-break:break-word}
+.dash{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 64px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:16px}.side a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+.side a.on{background:var(--lt);color:var(--teal)}.main{padding:24px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--lt);white-space:nowrap}th{color:var(--teal)}
+.sample{background:#fff7e0;border:1px dashed var(--gold);color:#7a5a10;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:16px}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--lt);color:var(--teal);display:grid;place-items:center;font-size:32px;margin:0 auto 16px}
+@media(max-width:800px){.hero .grid{grid-template-columns:1fr}.links{display:none}nav .btn{margin-left:auto}.dash{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side a{white-space:nowrap}dl.rev{grid-template-columns:1fr}}
+</style></head>
+<body>
+<script>
+/* ===== INTEGRATION POINT =====
+   Static HTML has no env vars. Set your n8n Production webhook URL here once.
+   In Next.js, replace with process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL. Never put API keys here. */
+const CONFIG={WEBHOOK_URL:""};
+</script>
+<nav><div class="wrap"><a class="brand" href="#home"><span class="logo"><i></i></span>Fundora</a>
+<div class="links"><a href="#home">Home</a><a href="#how">How It Works</a><a href="#features">Features</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#login">Login</a></div>
+<a class="btn gold sm" href="#register">Sign Up</a></div></nav>
+<main id="app"></main>
+<footer id="contact"><div class="wrap"><div><b>Fundora</b><br>AI-powered grant discovery and application assistant.</div>
+<div><b>Platform</b><a href="#features">Features</a><a href="#how">How It Works</a><a href="#dashboard">Dashboard (sample)</a></div>
+<div><b>Contact</b><a href="mailto:hello@example.com">hello@example.com</a><span>Replace with your real contact details.</span></div></div></footer>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FORM=[
+['Organisation information',[
+['name','Organisation name','text',1,'e.g. Green Future Initiative'],
+['type','Organisation type','select',0,['Nonprofit / NGO','Startup','Social enterprise','Research institution','Community-based organisation','Faith-based organisation','Other']],
+['country','Country','text',0,'e.g. Nigeria'],['state','State / Province','text',0,'e.g. Osun'],
+['email','Email','email',1,'you@organisation.org'],
+['reg','Registration status','select',0,['Registered','Registration in progress','Not yet registered','Fiscally sponsored','Other']],
+['year','Year established','number',0,'e.g. 2019']]],
+['Focus and objectives',[
+['focus','Focus areas','text',0,'e.g. Education, Climate, Health (comma-separated)'],
+['ben','Target beneficiaries','text',0,'e.g. Rural youth, smallholder farmers'],
+['desc','Project description','textarea',0,'What will the funding be used for, and what change will it create?']]],
+['Financial information',[
+['cur','Currency','select',0,['USD ($)','NGN (₦)']],['budget','Annual budget','number',0,'e.g. 50000'],['need','Funding requirement','number',0,'e.g. 25000']]]];
+let S={v:{},step:0,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),consent:false},busy=false,result=null;
+try{const d=JSON.parse(sessionStorage.getItem('gp_draft')||'null');if(d)S=d}catch(e){}
+const save=()=>{try{sessionStorage.setItem('gp_draft',JSON.stringify(S))}catch(e){}};
+const val=k=>{const v=S.v[k]||'';return v==='Other'&&S.v[k+'_o']?S.v[k+'_o']:v};
+
+const SAMPLE={grants:[
+{title:'Community Climate Resilience Fund',funder:'Sample Foundation A',amount:'$40,000',deadline:'2027-01-20',score:92,status:'New'},
+{title:'Youth Skills Innovation Grant',funder:'Sample Agency B',amount:'$25,000',deadline:'2027-02-05',score:86,status:'Matched'},
+{title:'Open Research Seed Award',funder:'Sample Institute C',amount:'$15,000',deadline:'2027-03-01',score:78,status:'Drafting'}]};
+
+function home(){return `
+<section class="hero"><div class="wrap grid"><div><div class="ul"></div>
+<h1>The Right Funding Opportunities. Discovered Automatically.</h1>
+<p>Discover grants that match your organization's mission, prepare applications faster with AI, and stay ahead of every funding deadline — all from one intelligent platform.</p>
+<p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="#register">Find Funding Opportunities</a><a class="btn" href="#how">Explore How It Works</a></p></div>
+<div class="mock" aria-label="Illustrative dashboard preview"><b style="color:var(--teal)">Matched opportunities</b> <span class="pill">Illustration</span>
+${SAMPLE.grants.map(g=>`<div class="row"><span>${g.title}</span><span class="pill">${g.score}% match</span></div>`).join('')}</div></div></section>
+<section><div class="wrap"><h2>Why funding gets missed</h2><p class="sub">Great organizations lose out, not for lack of merit, but because the process is fragmented.</p>
+<div class="cards">${['Opportunities are scattered across many websites.','Eligibility rules are complex and hard to interpret.','Deadlines are easy to miss.','Writing applications takes weeks of effort.','Finding grants that fit your profile is guesswork.'].map((t,i)=>`<div class="card"><div class="num">${i+1}</div><p>${t}</p></div>`).join('')}</div></div></section>
+<section class="alt" id="features"><div class="wrap"><h2>Six core capabilities</h2><div class="ul"></div><div class="cards">
+${[['Automated Discovery','Find opportunities across foundations, agencies and international bodies.'],['AI Grant Matching','Match grants to your location, sector, goals and eligibility.'],['AI Application Assistant','Draft tailored applications from your profile.'],['Deadline & Progress Tracking','Track deadlines, drafts and submission status.'],['Automated Notifications','Alerts for new matches and approaching deadlines.'],['Funding Dashboard','One place for matches, drafts and deadlines.']].map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('')}</div></div></section>
+<section id="how"><div class="wrap"><h2>How it works</h2><div class="ul"></div><div class="cards">
+${[['Tell us about your organisation','Complete a short, guided profile.'],['AI finds and evaluates matches','Your profile is analysed against funding opportunities.'],['Apply with confidence','Review matches, draft with AI and track deadlines.']].map((s,i)=>`<div class="card"><div class="num">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div></div></section>
+<section class="alt" id="about"><div class="wrap"><h2>Built for trust</h2><p class="sub">Fundora is a capstone prototype. The figures below are design placeholders, not real results.</p>
+<div class="cards"><div class="card stat"><b>—</b>Grants indexed (placeholder)</div><div class="card stat"><b>—</b>Organisations served (placeholder)</div><div class="card stat"><b>—</b>Avg. time saved (placeholder)</div>
+<div class="card"><h3>Your data</h3><p>Profiles are used only to find and prepare funding opportunities, with your consent.</p></div></div></div></section>
+<section id="testimonials"><div class="wrap"><h2>What previous applicants say</h2><div class="ul"></div><p class="sub"><span class="pill">Sample data</span> These testimonials are fictional placeholders for the prototype, not real applicants.</p><div class="cards"><div class="card"><p>“We used to spend weeks hunting for calls. The matches were relevant and the draft gave us a strong starting point.”</p><p style="display:flex;gap:12px;align-items:center;margin-top:16px"><span style="width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700">AY</span><span><b style="color:var(--teal)">Amina Yusuf</b><br><small>Founder, Bright Futures Initiative · NGO, Nigeria</small><br><small>Secured ₦12,000,000 (sample)</small></span></p></div><div class="card"><p>“Deadline reminders alone saved us from missing two calls. Eligibility summaries were clear and easy to act on.”</p><p style="display:flex;gap:12px;align-items:center;margin-top:16px"><span style="width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700">DO</span><span><b style="color:var(--teal)">Daniel Okafor</b><br><small>CEO, AgroLink · Startup, Nigeria</small><br><small>Secured $30,000 (sample)</small></span></p></div><div class="card"><p>“One dashboard for matches, drafts and deadlines made our small research team far more organised.”</p><p style="display:flex;gap:12px;align-items:center;margin-top:16px"><span style="width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700">GM</span><span><b style="color:var(--teal)">Dr. Grace Mensah</b><br><small>Research Lead, Coastal Health Lab · Researcher, Ghana</small><br><small>Secured $18,000 (sample)</small></span></p></div></div></div></section>
+<section><div class="wrap" style="max-width:760px"><h2>Frequently asked questions</h2>
+${[['Who is it for?','Startups, NGOs, nonprofits and researchers seeking funding.'],['Does it submit applications for me?','No. It helps you discover, draft and track; you stay in control of submissions.'],['Is it free?','Pricing is not defined in this prototype.'],['How is my information used?','Only to match you with opportunities, and only with your consent.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></section>`}
+
+function field(f){const [k,l,t,r,o]=f,v=S.v[k]||'';let c;
+if(t==='select')c=`<select id="${k}" data-k="${k}"><option value="">Select…</option>${o.map(x=>`<option${v===x?' selected':''}>${x}</option>`).join('')}</select><input id="${k}_o" data-k="${k}_o" placeholder="Please specify" value="${esc(S.v[k+'_o']||'')}" style="margin-top:8px;display:${v==='Other'?'block':'none'}">`;
+else if(t==='textarea')c=`<textarea id="${k}" data-k="${k}" rows="5" placeholder="${o}">${esc(v)}</textarea>`;
+else c=`<input id="${k}" data-k="${k}" type="${t}" ${t==='number'?'min="0"':''} placeholder="${o}" value="${esc(v)}">`;
+return `<label for="${k}">${l}${r?' <em>*</em>':''}</label>${c}<div class="err" id="e_${k}"></div>`}
+
+function register(){S.v.cur=S.v.cur||'USD ($)';const n=FORM.length+1,s=S.step;let body;
+if(s<FORM.length)body=`<h2>${FORM[s][0]}</h2>${FORM[s][1].map(field).join('')}`;
+else body=`<h2>Review your profile</h2><dl class="rev">${FORM.flatMap(g=>g[1]).map(f=>`<dt>${f[1]}</dt><dd>${esc(val(f[0]))||'—'}</dd>`).join('')}</dl>
+<label style="display:flex;gap:10px;font-weight:400;color:var(--txt);align-items:flex-start"><input type="checkbox" id="consent" style="width:auto;margin-top:5px" ${S.consent?'checked':''}> I consent to Fundora processing and using this organisational information to find and prepare funding opportunities. <em>*</em></label><div class="err" id="e_consent"></div><div id="msg"></div>`;
+return `<div class="narrow"><div class="steps">${Array.from({length:n},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><p style="font-size:13px;margin:4px 0 14px">Step ${s+1} of ${n} · progress is saved in this browser tab</p>
+<div class="panel">${body}<div class="nav2"><button class="btn" id="prev" ${s?'':'disabled'}>Previous</button>
+${s<n-1?'<button class="btn gold" id="next">Save and Continue</button>':'<button class="btn gold" id="submit">Submit Profile</button>'}</div></div></div>`}
+
+function checkStep(){let ok=true;const set=(k,m)=>{const e=$('#e_'+k);if(e){e.textContent=m||''}const i=$('#'+k);if(i)i.classList.toggle('bad',!!m);if(m)ok=false};
+if(S.step===0){set('name',S.v.name?.trim()?'':'Organisation name is required.');
+const em=S.v.email||'';set('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)?'':'Enter a valid email address.');
+const y=S.v.year;set('year',!y||(+y>=1800&&+y<=new Date().getFullYear())?'':'Enter a valid year.')}
+if(S.step===2)['budget','need'].forEach(k=>set(k,!S.v[k]||+S.v[k]>=0?'':'Enter a positive amount.'));
+return ok}
+
+function payload(){const v=val;return{schema_version:'1.1',submission_id:S.id,submitted_at:new Date().toISOString(),
+organisation:{name:v('name').trim(),type:v('type'),country:v('country'),state:v('state'),email:v('email').trim(),registration_status:v('reg'),year_established:S.v.year?+S.v.year:null},
+focus:{areas:v('focus').split(',').map(x=>x.trim()).filter(Boolean),target_beneficiaries:v('ben'),project_description:v('desc')},
+financial:{currency:(S.v.cur||'').startsWith('NGN')?'NGN':'USD',annual_budget:S.v.budget?+S.v.budget:null,funding_requirement:S.v.need?+S.v.need:null},consent:true}}
+
+async function submit(){if(busy)return;
+if(!S.consent){$('#e_consent').textContent='Consent is required to submit.';return}
+const b=$('#submit'),m=$('#msg');busy=true;b.disabled=true;b.textContent='Submitting…';m.innerHTML='';
+try{if(!CONFIG.WEBHOOK_URL)throw new Error('The n8n webhook URL is not configured (set CONFIG.WEBHOOK_URL). Nothing was sent.');
+const r=await fetch(CONFIG.WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload()),signal:AbortSignal.timeout(30000)});
+if(!r.ok)throw new Error('The server did not confirm receipt (HTTP '+r.status+'). Please try again.');
+try{result=await r.json()}catch(e){result=null}
+try{sessionStorage.removeItem('gp_draft')}catch(e){}
+const org=val('name');S={v:{},step:0,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),consent:false};S.org=org;location.hash='success'}
+catch(e){m.innerHTML=`<div class="alert e" role="alert">${esc(e.name==='TimeoutError'?'The request timed out. Please try again.':e.message)}</div>`;b.disabled=false;b.textContent='Submit Profile'}
+finally{busy=false}}
+
+function success(){return `<div class="narrow" style="text-align:center"><div class="panel"><div class="ok">✓</div><h2>Profile received</h2>
+<p>Your organisation profile${S.org?' for <b>'+esc(S.org)+'</b>':''} was received. The system will now analyse it to identify relevant funding opportunities.</p>
+<a class="btn gold" href="#dashboard">Go to Dashboard</a></div></div>`}
+
+function login(){return `<div class="narrow" style="max-width:440px"><div class="panel"><h2>Login</h2>
+<div class="alert i">Authentication isn't connected yet. Connect Supabase Auth to enable accounts.</div>
+<label for="le">Email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password">
+<div class="nav2"><a class="btn" href="#register">Create profile</a><button class="btn gold" id="lg">Login</button></div><div id="lm"></div></div></div>`}
+
+const TABS=['Overview','Matched Funding','Saved Grants','Application Drafts','Application Tracking','Upcoming Deadlines','Notifications','Organization Profile','Account Settings'];
+let tab=0;
+function dashboard(){const live=Array.isArray(result?.grants),G=(live?result.grants:SAMPLE.grants).map(g=>({title:g.title||g.name||'Untitled',funder:g.funder||g.source||'—',amount:g.amount||'—',deadline:g.deadline||'—',score:g.score??g.match_score??'—',status:g.status||'Matched'}));
+const tbl=(rows)=>`<div class="tw card"><table><tr><th>Grant</th><th>Funder</th><th>Amount</th><th>Deadline</th><th>Match</th><th>Status</th></tr>${rows.map(g=>`<tr><td>${esc(g.title)}</td><td>${esc(g.funder)}</td><td>${esc(g.amount)}</td><td>${esc(g.deadline)}</td><td>${esc(g.score)}${typeof g.score==='number'?'%':''}</td><td><span class="pill">${esc(g.status)}</span></td></tr>`).join('')}</table></div>`;
+const empty=t=>`<div class="card"><p>${t}</p></div>`;let c;
+const by=s=>G.filter(g=>g.status===s);
+if(tab===0)c=`<div class="stats">${[['Total matched',G.length],['New opportunities',by('New').length],['In progress',by('Drafting').length],['Upcoming deadlines',G.filter(g=>g.deadline!=='—').length]].map(x=>`<div class="card stat"><b>${x[1]}</b>${x[0]}</div>`).join('')}</div><h3>Recently discovered</h3>${tbl(G)}`;
+else if(tab===1)c=tbl(G);
+else if(tab===2)c=empty('No saved grants yet. Saving requires the database connection.');
+else if(tab===3)c=by('Drafting').length?tbl(by('Drafting')):empty('No application drafts yet.');
+else if(tab===4)c=tbl(G);
+else if(tab===5)c=tbl([...G].sort((a,b)=>String(a.deadline).localeCompare(String(b.deadline))));
+else if(tab===6)c=empty('No notifications. They will appear once your n8n workflow sends them.');
+else if(tab===7){const p=S.lastProfile;c=empty('Profile editing needs the database connection. Submitted profiles are sent to n8n.')}
+else c=empty('Account settings require authentication (Supabase Auth), which isn\'t connected yet.');
+return `<div class="dash"><aside class="side">${TABS.map((t,i)=>`<a href="#dashboard" data-t="${i}" class="${i===tab?'on':''}">${t}</a>`).join('')}</aside><div class="main"><h2>${TABS[tab]}</h2>
+<div class="${live?'alert i':'sample'}">${live?'Showing opportunities returned by your n8n workflow.':'SAMPLE DATA — placeholder grants for the prototype, not real opportunities. Real matches appear here when your workflow returns a <code>grants</code> array.'}</div>${c}</div></div>`}
+
+function route(){const h=(location.hash||'#home').slice(1);
+const v={register,success,dashboard,login}[h];
+if(v){app.innerHTML=v();scrollTo(0,0)}else{app.innerHTML=home();if(h!=='home'){const e=document.getElementById(h);e&&e.scrollIntoView()}}}
+addEventListener('hashchange',route);
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(k){S.v[k]=e.target.value;save();if(e.target.tagName==='SELECT'){const o=$('#'+k+'_o');if(o)o.style.display=e.target.value==='Other'?'block':'none'}}if(e.target.id==='consent'){S.consent=e.target.checked;save()}});
+document.addEventListener('click',e=>{const t=e.target;
+if(t.id==='next'&&checkStep()){S.step++;save();route()}
+if(t.id==='prev'){S.step--;save();route()}
+if(t.id==='submit'){if(!checkStep())return;submit()}
+if(t.id==='lg')$('#lm').innerHTML='<div class="alert e">Login is unavailable until authentication is connected.</div>';
+if(t.dataset?.t!==undefined&&t.closest('.side')){e.preventDefault();tab=+t.dataset.t;route()}});
+route();
+</script></body></html>
